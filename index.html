@@ -1,1 +1,1061 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MATHVERSE | آکادمی ریاضی هفتم</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+
+:root{
+  --bg:#070B18;
+  --panel:#10182D;
+  --panel2:#151F39;
+  --blue:#579BFF;
+  --cyan:#63E6FF;
+  --text:#F3F7FF;
+  --muted:#A4B3D0;
+  --border:#263653;
+  --green:#4BE0B1;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:'Vazirmatn',Tahoma,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+button,input{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+
+#stars{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:-2;
+  pointer-events:none;
+}
+
+body:before{
+  content:"";
+  position:fixed;
+  width:700px;
+  height:700px;
+  border-radius:50%;
+  background:radial-gradient(circle,#15316b55,transparent 70%);
+  top:-300px;
+  left:-250px;
+  pointer-events:none;
+  z-index:-1;
+}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:#080D1CEB;
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+
+.nav{
+  max-width:1250px;
+  margin:auto;
+  padding:15px 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:22px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+.logo-icon{
+  width:43px;
+  height:43px;
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  font-size:25px;
+  background:linear-gradient(135deg,#3A82FF,#6DE6FF);
+  color:#071021;
+  box-shadow:0 0 25px #438CFF55;
+}
+
+.nav-links{
+  display:flex;
+  gap:25px;
+  color:var(--muted);
+  font-size:14px;
+}
+
+.nav-links a:hover{color:var(--cyan)}
+
+.container{
+  max-width:1250px;
+  margin:auto;
+  padding:35px 22px;
+}
+
+.hero{
+  min-height:580px;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:30px;
+  position:relative;
+}
+
+.tag{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 14px;
+  border:1px solid #438DFF55;
+  border-radius:50px;
+  color:#A9D4FF;
+  background:#12234488;
+  font-size:13px;
+}
+
+.tag:before{
+  content:"";
+  width:7px;height:7px;
+  border-radius:50%;
+  background:var(--cyan);
+  box-shadow:0 0 12px var(--cyan);
+}
+
+h1{
+  font-size:clamp(38px,5.5vw,72px);
+  line-height:1.4;
+  margin:25px 0;
+  font-weight:900;
+}
+
+.gradient{
+  background:linear-gradient(90deg,#63E6FF,#6597FF,#B8A1FF);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.hero p{
+  max-width:540px;
+  color:var(--muted);
+  line-height:2.1;
+  font-size:16px;
+}
+
+.actions{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:30px;
+}
+
+.btn{
+  border:1px solid var(--border);
+  padding:13px 22px;
+  border-radius:13px;
+  background:var(--panel2);
+  color:white;
+  transition:.25s;
+}
+
+.btn:hover{
+  transform:translateY(-3px);
+  border-color:var(--cyan);
+}
+
+.btn.primary{
+  color:#06101E;
+  font-weight:800;
+  border:0;
+  background:linear-gradient(110deg,#66E5FF,#679BFF);
+  box-shadow:0 8px 30px #438DFF30;
+}
+
+.orbital{
+  height:430px;
+  position:relative;
+  display:grid;
+  place-items:center;
+  perspective:1000px;
+}
+
+.earth{
+  position:relative;
+  width:min(300px,70vw);
+  aspect-ratio:1;
+  border-radius:50%;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 30% 25%,#D8FFFF 0%,transparent 9%),
+    radial-gradient(ellipse at 30% 35%,#1B9E8B 0%,transparent 15%),
+    radial-gradient(ellipse at 65% 45%,#5DBE91 0%,transparent 13%),
+    radial-gradient(ellipse at 35% 70%,#1E967D 0%,transparent 20%),
+    radial-gradient(circle at 35% 30%,#7FD8FF,#1760C0 45%,#07194E 75%);
+  box-shadow:
+    inset -45px -30px 65px #020817,
+    inset 15px 10px 40px #9BE8FF77,
+    0 0 80px #248AFF44;
+  animation:earthFloat 7s ease-in-out infinite;
+  transform-style:preserve-3d;
+}
+
+.earth:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    repeating-linear-gradient(90deg,transparent 0 32px,#B8E8FF15 33px 34px),
+    repeating-linear-gradient(0deg,transparent 0 32px,#B8E8FF12 33px 34px);
+  animation:earthRotate 20s linear infinite;
+  border-radius:50%;
+}
+
+.earth:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  background:linear-gradient(110deg,transparent 35%,#02081755 100%);
+}
+
+.orbit{
+  position:absolute;
+  width:390px;
+  height:150px;
+  border:1px solid #63DFFF88;
+  border-radius:50%;
+  transform:rotate(-25deg);
+  animation:orbit 12s linear infinite;
+}
+
+.orbit.two{
+  width:420px;
+  height:210px;
+  transform:rotate(55deg);
+  border-color:#659BFF55;
+  animation-duration:18s;
+  animation-direction:reverse;
+}
+
+.orbit.three{
+  width:350px;
+  height:350px;
+  border-color:#8D9FFF33;
+  animation-duration:30s;
+}
+
+.planet{
+  position:absolute;
+  width:15px;
+  height:15px;
+  border-radius:50%;
+  background:#A2F5FF;
+  box-shadow:0 0 20px #63E6FF;
+  top:45px;
+  left:90px;
+}
+
+.orbital-label{
+  position:absolute;
+  background:#101D36DD;
+  border:1px solid #314C75;
+  border-radius:13px;
+  padding:11px 15px;
+  font-size:12px;
+  backdrop-filter:blur(10px);
+  animation:earthFloat 6s ease-in-out infinite;
+}
+
+.label-one{top:40px;right:0}
+.label-two{bottom:50px;left:0;animation-delay:-3s}
+
+@keyframes earthFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-15px)}
+}
+@keyframes earthRotate{
+  from{transform:rotate(0)}
+  to{transform:rotate(360deg)}
+}
+@keyframes orbit{
+  from{rotate:0deg}
+  to{rotate:360deg}
+}
+
+.section{
+  margin-top:90px;
+}
+
+.section-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:20px;
+  margin-bottom:25px;
+}
+
+.section h2{
+  font-size:clamp(25px,3vw,38px);
+  margin:0 0 10px;
+}
+
+.section-head p{
+  margin:0;
+  color:var(--muted);
+  line-height:1.9;
+}
+
+.chapter-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+}
+
+.chapter-card{
+  position:relative;
+  min-height:210px;
+  overflow:hidden;
+  border:1px solid var(--border);
+  border-radius:20px;
+  background:linear-gradient(145deg,#141F39,#0D1427);
+  padding:24px;
+  text-align:right;
+  color:white;
+  transition:.3s;
+}
+
+.chapter-card:hover{
+  transform:translateY(-7px);
+  border-color:#5AA9FF;
+  box-shadow:0 15px 45px #0A51A022;
+}
+
+.chapter-card:after{
+  content:"";
+  position:absolute;
+  width:160px;
+  height:160px;
+  border-radius:50%;
+  background:radial-gradient(circle,#3F8DFF22,transparent 70%);
+  left:-70px;
+  bottom:-70px;
+}
+
+.chapter-number{
+  color:#76BFFF;
+  font-size:12px;
+  letter-spacing:2px;
+}
+
+.chapter-icon{
+  font-size:30px;
+  margin:15px 0;
+}
+
+.chapter-card h3{
+  font-size:18px;
+  margin:0 0 10px;
+}
+
+.chapter-card p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+  margin:0;
+}
+
+.chapter-arrow{
+  position:absolute;
+  left:22px;
+  bottom:22px;
+  color:var(--cyan);
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+  margin-top:50px;
+}
+
+.stat{
+  background:#10182D;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:22px;
+  text-align:center;
+}
+
+.stat strong{
+  display:block;
+  font-size:30px;
+  color:var(--cyan);
+}
+
+.stat span{
+  color:var(--muted);
+  font-size:13px;
+}
+
+#lesson{
+  display:none;
+  margin-top:50px;
+  animation:appear .5s ease;
+}
+
+@keyframes appear{
+  from{opacity:0;transform:translateY(15px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.lesson-layout{
+  display:grid;
+  grid-template-columns:250px 1fr;
+  gap:25px;
+}
+
+.lesson-sidebar,.lesson-content{
+  border:1px solid var(--border);
+  background:var(--panel);
+  border-radius:20px;
+  padding:25px;
+}
+
+.lesson-sidebar h3{margin-top:0}
+
+.lesson-nav{
+  display:block;
+  width:100%;
+  text-align:right;
+  padding:12px;
+  border:0;
+  border-radius:10px;
+  background:transparent;
+  color:var(--muted);
+  margin:5px 0;
+}
+
+.lesson-nav.active,.lesson-nav:hover{
+  background:#1C3155;
+  color:white;
+}
+
+.lesson-content h2{
+  font-size:30px;
+  margin-top:0;
+}
+
+.lesson-content h3{
+  color:#91D9FF;
+  margin-top:30px;
+}
+
+.lesson-content p{
+  line-height:2.2;
+  color:#C2CEE3;
+}
+
+.formula{
+  direction:ltr;
+  text-align:center;
+  font-size:25px;
+  padding:22px;
+  border:1px solid #355582;
+  border-radius:15px;
+  background:#0B1931;
+  margin:20px 0;
+  color:#8CE7FF;
+  font-family:serif;
+}
+
+.example{
+  padding:20px;
+  background:#142640;
+  border-radius:15px;
+  border-right:3px solid var(--cyan);
+  margin:20px 0;
+}
+
+.quiz-question{
+  padding:20px;
+  background:#0B1427;
+  border:1px solid var(--border);
+  border-radius:15px;
+  margin:20px 0;
+}
+
+.option{
+  display:block;
+  width:100%;
+  text-align:right;
+  background:#17233D;
+  border:1px solid #2A3A59;
+  color:white;
+  border-radius:10px;
+  padding:14px;
+  margin-top:10px;
+  transition:.2s;
+}
+
+.option:hover{border-color:var(--cyan)}
+.option.correct{background:#124333;border-color:#4BE0B1}
+.option.wrong{background:#491F32;border-color:#FF658B}
+
+.feedback{
+  margin-top:15px;
+  line-height:2;
+  color:var(--muted);
+}
+
+.progress{
+  height:8px;
+  background:#1C2A43;
+  border-radius:50px;
+  overflow:hidden;
+  margin:15px 0;
+}
+
+.progress-bar{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#59B8FF,#63E6FF);
+  transition:width .4s;
+}
+
+footer{
+  margin-top:100px;
+  padding:50px 20px;
+  text-align:center;
+  border-top:1px solid var(--border);
+  background:#090F20;
+}
+
+footer .footer-logo{
+  font-size:26px;
+  font-weight:900;
+  color:#91DFFF;
+}
+
+footer p{
+  color:var(--muted);
+  line-height:2;
+}
+
+footer .credit{
+  color:#E3EDFF;
+  font-weight:700;
+  margin-top:25px;
+}
+
+#topBtn{
+  position:fixed;
+  bottom:25px;
+  left:25px;
+  width:48px;
+  height:48px;
+  border:1px solid #3A567D;
+  background:#152744;
+  color:white;
+  border-radius:15px;
+  font-size:20px;
+  display:none;
+  z-index:20;
+}
+
+@media(max-width:850px){
+  .hero{grid-template-columns:1fr;text-align:center}
+  .hero p{margin:auto}
+  .actions{justify-content:center}
+  .orbital{height:350px}
+  .chapter-grid{grid-template-columns:repeat(2,1fr)}
+  .lesson-layout{grid-template-columns:1fr}
+  .lesson-sidebar{display:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .nav-links{display:none}
+}
+
+@media(max-width:500px){
+  .container{padding:25px 15px}
+  .chapter-grid{grid-template-columns:1fr}
+  .orbital{height:310px}
+  .orbit{width:300px;height:120px}
+  .orbit.two{width:320px;height:170px}
+  .orbit.three{width:290px;height:290px}
+  .earth{width:220px}
+  .section-head{align-items:start;flex-direction:column}
+  .lesson-content{padding:18px}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<header>
+  <nav class="nav">
+    <div class="logo">
+      <div class="logo-icon">∑</div>
+      <span>MATHVERSE</span>
+    </div>
+    <div class="nav-links">
+      <a href="#home">خانه</a>
+      <a href="#chapters">فصل‌ها</a>
+      <a href="#progress">پیشرفت من</a>
+    </div>
+    <button class="btn primary" onclick="showChapters()">شروع یادگیری</button>
+  </nav>
+</header>
+
+<main class="container">
+
+<section class="hero" id="home">
+  <div>
+    <span class="tag">آکادمی هوشمند ریاضی هفتم</span>
+    <h1>
+      ریاضی را<br>
+      <span class="gradient">متفاوت یاد بگیر.</span>
+    </h1>
+    <p>
+      به یک جهان تازه از یادگیری خوش آمدی.
+      از اولین مفهوم ریاضی تا چالش‌های دشوار تیزهوشانی،
+      قدم‌به‌قدم پیش برو و مهارت حل مسئله‌ات را تقویت کن.
+    </p>
+    <div class="actions">
+      <button class="btn primary" onclick="showChapters()">شروع سفر یادگیری ←</button>
+      <button class="btn" onclick="openChapter(0)">ورود به فصل اول</button>
+    </div>
+  </div>
+
+  <div class="orbital">
+    <div class="orbit"><span class="planet"></span></div>
+    <div class="orbit two"></div>
+    <div class="orbit three"></div>
+    <div class="earth"></div>
+    <div class="orbital-label label-one">۹ فصل ریاضی</div>
+    <div class="orbital-label label-two">آموزش از صفر تا پیشرفته</div>
+  </div>
+</section>
+
+<section class="section" id="chapters">
+  <div class="section-head">
+    <div>
+      <h2>کهکشان یادگیری تو</h2>
+      <p>هر فصل یک دنیای تازه برای کشف مفاهیم ریاضی است.</p>
+    </div>
+    <span class="tag">پایه هفتم</span>
+  </div>
+
+  <div class="chapter-grid" id="chapterGrid"></div>
+
+  <div class="stats" id="progress">
+    <div class="stat">
+      <strong id="completed">۰</strong>
+      <span>آزمون‌های تکمیل‌شده</span>
+    </div>
+    <div class="stat">
+      <strong id="accuracy">۰٪</strong>
+      <span>درصد پاسخ صحیح</span>
+    </div>
+    <div class="stat">
+      <strong>۹</strong>
+      <span>فصل آموزشی</span>
+    </div>
+    <div class="stat">
+      <strong>∞</strong>
+      <span>فرصت یادگیری</span>
+    </div>
+  </div>
+</section>
+
+<section id="lesson">
+  <div class="lesson-layout">
+    <aside class="lesson-sidebar">
+      <h3>مسیر یادگیری</h3>
+      <div id="lessonNav"></div>
+      <button class="btn" onclick="showChapters()" style="width:100%;margin-top:20px">
+        بازگشت به فصل‌ها
+      </button>
+    </aside>
+    <article class="lesson-content" id="lessonContent"></article>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-logo">MATHVERSE</div>
+  <p>یادگیری امروز، قدرت حل مسئله فردا.</p>
+  <p class="credit">
+    طراحی شده توسط مهرسام قاسمیان ملکشاه<br>
+    با تشکر از دبیر محترم موسی زاده موسوی
+  </p>
+</footer>
+
+<button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+const chapters = [
+{
+ title:"راهبردهای حل مسئله",
+ icon:"🧩",
+ description:"یادگیری روش‌های فکر کردن و حل مسئله",
+ lesson:`در ریاضی، همیشه مهم‌ترین کار انجام محاسبات نیست؛ بلکه پیدا کردن یک راه مناسب برای حل مسئله است.
+
+ابتدا باید صورت مسئله را دقیق بخوانیم، داده‌ها و خواسته را مشخص کنیم و سپس راهبرد مناسبی انتخاب کنیم.
+
+از راهبردهای مهم این فصل می‌توان به رسم شکل، الگوسازی، حذف حالت‌های نامطلوب، حدس و آزمایش، حل مسئله ساده‌تر و استفاده از الگویابی اشاره کرد.`,
+ formula:"داده‌ها + راهبرد مناسب = حل مسئله",
+ example:"برای پیدا کردن تعداد دست‌دادن‌های بین ۵ نفر، نباید هر دست‌دادن را چند بار بشماریم. هر نفر با ۴ نفر دیگر دست می‌دهد؛ پس ۵×۴ می‌شود، اما چون هر دست‌دادن دو بار شمرده شده، نتیجه را بر ۲ تقسیم می‌کنیم.",
+ questions:[
+ {q:"در یک مسابقه ۶ نفر شرکت کرده‌اند. اگر هر نفر دقیقاً یک بار با تمام افراد دیگر مسابقه دهد، چند مسابقه برگزار می‌شود؟",o:["۱۲","۱۵","۱۸","۳۰"],a:1,why:"هر دو نفر یک مسابقه دارند. تعداد زوج‌های ۶ نفر برابر ۶×۵÷۲=۱۵ است."},
+ {q:"دنباله ۲، ۶، ۱۲، ۲۰، ۳۰، ... با کدام عدد ادامه می‌یابد؟",o:["۳۶","۴۰","۴۲","۴۸"],a:2,why:"اختلاف‌ها ۴، ۶، ۸ و ۱۰ هستند. اختلاف بعدی ۱۲ است؛ پس ۳۰+۱۲=۴۲."}
+ ]
+},
+{
+ title:"عددهای صحیح",
+ icon:"➖",
+ description:"عددهای مثبت، منفی و محاسبات آن‌ها",
+ lesson:`عددهای صحیح شامل عددهای مثبت، عددهای منفی و صفر هستند.
+
+روی محور اعداد، هرچه به سمت راست حرکت کنیم عدد بزرگ‌تر می‌شود. بنابراین هر عدد مثبت از صفر و هر عدد منفی کوچک‌تر از صفر است.
+
+در جمع دو عدد هم‌علامت، قدرمطلق‌ها را جمع می‌کنیم و علامت مشترک را نگه می‌داریم. در جمع دو عدد با علامت متفاوت، قدرمطلق کوچک‌تر را از بزرگ‌تر کم می‌کنیم و علامت عددی را می‌گذاریم که قدرمطلق بیشتری دارد.`,
+ formula:"a − b = a + (−b)",
+ example:"برای محاسبه ۸−(−۵)، تفریق عدد منفی را به جمع قرینه آن تبدیل می‌کنیم: ۸+۵=۱۳.",
+ questions:[
+ {q:"حاصل عبارت  −۱۸ + ۷ − (−۱۲) چیست؟",o:["−۲۳","−۱","۱","۲۳"],a:2,why:"ابتدا −۱۸+۷=−۱۱ و سپس −۱۱+۱۲=۱."},
+ {q:"اگر حاصل a+b برابر −۶ و عدد a برابر ۹ باشد، مقدار b کدام است؟",o:["۳","−۳","−۱۵","۱۵"],a:2,why:"از ۹+b=−۶ داریم b=−۶−۹=−۱۵."}
+ ]
+},
+{
+ title:"جبر و معادله",
+ icon:"𝑥",
+ description:"عبارت‌های جبری و پیدا کردن مجهول",
+ lesson:`در عبارت جبری از حروف برای نمایش عددهای نامعلوم یا متغیر استفاده می‌کنیم.
+
+در عبارت ۳x+۵، عدد ۳ ضریب متغیر x و عدد ۵ جمله ثابت است.
+
+برای ساده‌کردن عبارت‌های جبری، جمله‌های هم‌نوع را با یکدیگر جمع یا تفریق می‌کنیم. برای حل معادله نیز باید با انجام عملیات یکسان روی دو طرف، مجهول را تنها کنیم.`,
+ formula:"3x + 5 = 20  ⇒  3x = 15  ⇒  x = 5",
+ example:"اگر هزینه هر دفتر x تومان باشد، هزینه ۴ دفتر و یک خودکار ۲۰۰۰ تومانی برابر ۴x+۲۰۰۰ تومان است.",
+ questions:[
+ {q:"اگر ۴x−۷=۲۱ باشد، مقدار x چیست؟",o:["۵","۶","۷","۸"],a:1,why:"با افزودن ۷ به دو طرف، ۴x=۲۸ و در نتیجه x=۷."},
+ {q:"حاصل ساده‌سازی ۵a−۲b+۳a+۷b−۴ چیست؟",o:["۸a+۵b−۴","۸a−۹b−۴","۲a+۵b−۴","۸ab−۴"],a:0,why:"جمله‌های هم‌نوع را جمع می‌کنیم: ۵a+۳a=۸a و −۲b+۷b=۵b."}
+ ]
+},
+{
+ title:"هندسه و استدلال",
+ icon:"△",
+ description:"زاویه‌ها، شکل‌ها و استدلال هندسی",
+ lesson:`هندسه به بررسی شکل‌ها، اندازه‌ها و رابطه‌های بین آن‌ها می‌پردازد.
+
+زاویه از دو نیم‌خط با مبدأ مشترک تشکیل می‌شود. زاویه راست ۹۰ درجه، زاویه تند کمتر از ۹۰ درجه و زاویه باز بیشتر از ۹۰ و کمتر از ۱۸۰ درجه است.
+
+در استدلال هندسی باید از اطلاعات مسئله و ویژگی‌های شناخته‌شده شکل‌ها استفاده کنیم تا نتیجه‌ای منطقی به دست آوریم.`,
+ formula:"مجموع زاویه‌های داخلی مثلث = ۱۸۰°",
+ example:"اگر دو زاویه یک مثلث ۵۰ و ۶۰ درجه باشند، زاویه سوم برابر ۱۸۰−۵۰−۶۰=۷۰ درجه است.",
+ questions:[
+ {q:"دو زاویه یک مثلث ۳۵ و ۸۵ درجه‌اند. زاویه سوم چند درجه است؟",o:["۵۰","۶۰","۷۰","۸۰"],a:1,why:"مجموع زاویه‌های مثلث ۱۸۰ درجه است؛ ۱۸۰−۳۵−۸۵=۶۰."},
+ {q:"دو زاویه مکمل‌اند. اگر یکی ۱۲۵ درجه باشد، دیگری چند درجه است؟",o:["۴۵","۵۵","۶۵","۷۵"],a:1,why:"زاویه‌های مکمل مجموع ۱۸۰ درجه دارند؛ ۱۸۰−۱۲۵=۵۵."}
+ ]
+},
+{
+ title:"شمارنده‌ها و اعداد اول",
+ icon:"🔢",
+ description:"بخش‌پذیری، شمارنده‌ها و تجزیه اعداد",
+ lesson:`شمارنده‌های یک عدد، عددهایی هستند که آن عدد بر آن‌ها بخش‌پذیر باشد.
+
+عدد اول دقیقاً دو شمارنده مثبت دارد: ۱ و خودش. عدد مرکب بیش از دو شمارنده مثبت دارد. عدد ۱ نه اول است و نه مرکب.
+
+برای تجزیه یک عدد به عوامل اول، آن را به حاصل‌ضرب عددهای اول تبدیل می‌کنیم.`,
+ formula:"۶۰ = ۲ × ۲ × ۳ × ۵",
+ example:"برای پیدا کردن بزرگ‌ترین شمارنده مشترک ۱۸ و ۲۴، شمارنده‌های مشترک آن‌ها را بررسی می‌کنیم. بزرگ‌ترین شمارنده مشترک برابر ۶ است.",
+ questions:[
+ {q:"کدام عدد اول است؟",o:["۲۱","۲۹","۳۳","۳۹"],a:1,why:"عدد ۲۹ فقط بر ۱ و خودش بخش‌پذیر است."},
+ {q:"بزرگ‌ترین شمارنده مشترک ۳۶ و ۶۰ کدام است؟",o:["۶","۱۲","۱۸","۳۰"],a:1,why:"شمارنده‌های مشترک این دو عدد شامل ۱،۲،۳،۴،۶ و ۱۲ هستند؛ بزرگ‌ترین آن‌ها ۱۲ است."}
+ ]
+},
+{
+ title:"سطح و حجم",
+ icon:"◈",
+ description:"مساحت، حجم و اندازه‌گیری شکل‌ها",
+ lesson:`محیط، اندازه دور یک شکل است. مساحت، اندازه سطح داخل شکل و حجم، مقدار فضایی است که یک جسم اشغال می‌کند.
+
+برای محاسبه مساحت مستطیل، طول را در عرض ضرب می‌کنیم. برای محاسبه حجم مکعب‌مستطیل نیز طول، عرض و ارتفاع را در هم ضرب می‌کنیم.`,
+ formula:"مساحت مستطیل = طول × عرض",
+ example:"یک مکعب‌مستطیل با طول ۵، عرض ۳ و ارتفاع ۴ سانتی‌متر، حجمی برابر ۵×۳×۴=۶۰ سانتی‌متر مکعب دارد.",
+ questions:[
+ {q:"حجم مکعبی با ضلع ۴ سانتی‌متر چقدر است؟",o:["۱۶","۳۲","۴۸","۶۴"],a:3,why:"حجم مکعب برابر ضلع به توان ۳ است: ۴×۴×۴=۶۴."},
+ {q:"مساحت مستطیلی با طول ۱۲ و عرض ۷ سانتی‌متر چقدر است؟",o:["۱۹","۳۸","۸۴","۹۶"],a:2,why:"مساحت برابر طول ضربدر عرض است: ۱۲×۷=۸۴."}
+ ]
+},
+{
+ title:"توان و جذر",
+ icon:"√",
+ description:"توان‌ها، قوانین توان و جذر",
+ lesson:`توان روشی کوتاه برای نمایش ضرب چندباره یک عدد در خودش است.
+
+در عبارت ۲ به توان ۴، عدد ۲ پایه و عدد ۴ توان است. مقدار آن برابر ۲×۲×۲×۲=۱۶ است.
+
+جذر دوم یک عدد نامنفی، عددی نامنفی است که اگر در خودش ضرب شود، عدد اولیه را به دست می‌دهد.`,
+ formula:"a² = a × a",
+ example:"جذر دوم ۸۱ برابر ۹ است؛ زیرا ۹×۹=۸۱.",
+ questions:[
+ {q:"حاصل ۲³×۲² چیست؟",o:["۲⁵","۴⁵","۲⁶","۴⁶"],a:0,why:"در ضرب توان‌های هم‌پایه، توان‌ها جمع می‌شوند: ۲³×۲²=۲⁵."},
+ {q:"جذر دوم ۱۴۴ کدام است؟",o:["۱۰","۱۱","۱۲","۱۴"],a:2,why:"۱۲×۱۲=۱۴۴، پس جذر دوم ۱۴۴ برابر ۱۲ است."}
+ ]
+},
+{
+ title:"بردار و مختصات",
+ icon:"↗",
+ description:"مختصات نقاط و جابه‌جایی برداری",
+ lesson:`صفحه مختصات از دو محور عمود بر هم تشکیل شده است: محور افقی x و محور عمودی y.
+
+هر نقطه با یک زوج مرتب مانند (۳،۲) مشخص می‌شود. عدد اول جایگاه نقطه روی محور افقی و عدد دوم جایگاه آن روی محور عمودی را نشان می‌دهد.
+
+بردار، جابه‌جایی جهت‌دار را نمایش می‌دهد و دارای اندازه و جهت است.`,
+ formula:"(x,y) → (x+a,y+b)",
+ example:"اگر نقطه (۲،۳) را ۴ واحد به راست و ۲ واحد به بالا ببریم، مختصات جدید آن (۶،۵) می‌شود.",
+ questions:[
+ {q:"نقطه (۳،−۲) را ۵ واحد به راست ببریم. مختصات جدید چیست؟",o:["(۸،−۲)","(−۲،۳)","(۳،۳)","(۸،۲)"],a:0,why:"حرکت به راست مقدار x را ۵ واحد افزایش می‌دهد؛ مختصات جدید (۸،−۲) است."},
+ {q:"اگر نقطه (۴،۶) را ۳ واحد به پایین ببریم، مختصات جدید کدام است؟",o:["(۱،۶)","(۴،۳)","(۷،۶)","(۴،۹)"],a:1,why:"حرکت به پایین مقدار y را ۳ واحد کاهش می‌دهد؛ پس (۴،۳) است."}
+ ]
+},
+{
+ title:"آمار و احتمال",
+ icon:"📊",
+ description:"داده‌ها، نمودارها و احتمال",
+ lesson:`آمار به جمع‌آوری، سازمان‌دهی، نمایش و تحلیل داده‌ها می‌پردازد.
+
+میانگین برابر مجموع داده‌ها تقسیم بر تعداد آن‌هاست. برای محاسبه احتمال یک پیشامد در حالت‌هایی که همه نتایج هم‌شانس‌اند، تعداد حالت‌های مطلوب را بر تعداد کل حالت‌ها تقسیم می‌کنیم.`,
+ formula:"احتمال = حالت‌های مطلوب ÷ کل حالت‌ها",
+ example:"در پرتاب یک تاس سالم، احتمال آمدن عدد زوج برابر ۳÷۶=۱÷۲ است؛ زیرا سه نتیجه از شش نتیجه ممکن زوج هستند.",
+ questions:[
+ {q:"میانگین عددهای ۴، ۸، ۱۰ و ۱۴ چقدر است؟",o:["۸","۹","۱۰","۱۲"],a:1,why:"مجموع عددها ۳۶ است و ۳۶÷۴=۹."},
+ {q:"در یک کیسه ۳ مهره قرمز و ۵ مهره آبی وجود دارد. احتمال انتخاب مهره قرمز چقدر است؟",o:["۳/۵","۵/۸","۳/۸","۱/۳"],a:2,why:"تعداد حالت‌های مطلوب ۳ و تعداد کل حالت‌ها ۸ است؛ پس احتمال ۳/۸ است."}
+ ]
+}
+];
+
+let currentChapter=0;
+let currentQuestion=0;
+let correctAnswers=0;
+let answered=0;
+let totalQuestions=0;
+let completed=new Set();
+
+try{
+  completed=new Set(JSON.parse(localStorage.getItem("mathverseCompleted")||"[]"));
+}catch(e){}
+
+function showChapters(){
+  document.getElementById("lesson").style.display="none";
+  document.getElementById("chapters").style.display="block";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function openChapter(index){
+  currentChapter=index;
+  currentQuestion=0;
+  const c=chapters[index];
+
+  document.getElementById("chapters").style.display="none";
+  document.getElementById("lesson").style.display="block";
+
+  document.getElementById("lessonNav").innerHTML=`
+    <button class="lesson-nav active" onclick="showLesson()">📘 درسنامه</button>
+    <button class="lesson-nav" onclick="showQuiz()">🧠 آزمون چالشی</button>
+    <button class="lesson-nav" onclick="showExample()">✍️ مثال حل‌شده</button>
+  `;
+
+  showLesson();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function showLesson(){
+  const c=chapters[currentChapter];
+  document.getElementById("lessonContent").innerHTML=`
+    <span class="tag">فصل ${currentChapter+1} از ۹</span>
+    <h2>${c.icon} ${c.title}</h2>
+    <p>${c.description}</p>
+    <h3>درسنامه مفهومی</h3>
+    <p>${c.lesson}</p>
+    <div class="formula">${c.formula}</div>
+    <h3>مثال حل‌شده</h3>
+    <div class="example">${c.example}</div>
+    <h3>آماده‌ای خودت را امتحان کنی؟</h3>
+    <p>در بخش آزمون، سؤال‌های این فصل را حل کن و پاسخ تشریحی را ببین.</p>
+    <button class="btn primary" onclick="showQuiz()">شروع آزمون ←</button>
+  `;
+}
+
+function showExample(){
+  const c=chapters[currentChapter];
+  document.getElementById("lessonContent").innerHTML=`
+    <span class="tag">مثال آموزشی</span>
+    <h2>${c.title}</h2>
+    <h3>مثال حل‌شده</h3>
+    <div class="example">${c.example}</div>
+    <button class="btn" onclick="showLesson()">بازگشت به درسنامه</button>
+  `;
+}
+
+function showQuiz(){
+  currentQuestion=0;
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const c=chapters[currentChapter];
+  const q=c.questions[currentQuestion];
+
+  document.getElementById("lessonContent").innerHTML=`
+    <span class="tag">آزمون فصل ${currentChapter+1}</span>
+    <h2>چالش ریاضی</h2>
+    <div class="progress">
+      <div class="progress-bar" style="width:${(currentQuestion/c.questions.length)*100}%"></div>
+    </div>
+    <p>سؤال ${currentQuestion+1} از ${c.questions.length}</p>
+    <div class="quiz-question">
+      <h3>${q.q}</h3>
+      ${q.o.map((o,i)=>`
+        <button class="option" onclick="checkAnswer(${i})">${["الف","ب","ج","د"][i]}) ${o}</button>
+      `).join("")}
+      <div class="feedback" id="feedback"></div>
+    </div>
+    <button class="btn" onclick="showLesson()">بازگشت به درسنامه</button>
+  `;
+}
+
+function checkAnswer(index){
+  const c=chapters[currentChapter];
+  const q=c.questions[currentQuestion];
+  const buttons=document.querySelectorAll(".option");
+
+  if(document.getElementById("feedback").dataset.done)return;
+  document.getElementById("feedback").dataset.done="1";
+
+  buttons.forEach(b=>b.disabled=true);
+  buttons[q.a].classList.add("correct");
+
+  if(index===q.a){
+    correctAnswers++;
+    document.getElementById("feedback").innerHTML="✅ آفرین! پاسخ درست است.<br>"+q.why;
+  }else{
+    buttons[index].classList.add("wrong");
+    document.getElementById("feedback").innerHTML="❌ پاسخ درست: "+q.o[q.a]+"<br>"+q.why;
+  }
+
+  answered++;
+  totalQuestions++;
+  updateStats();
+
+  if(currentQuestion<c.questions.length-1){
+    document.getElementById("feedback").innerHTML+=`
+      <br><br><button class="btn primary" onclick="currentQuestion++;renderQuestion()">سؤال بعدی ←</button>
+    `;
+  }else{
+    completed.add(currentChapter);
+    localStorage.setItem("mathverseCompleted",JSON.stringify([...completed]));
+    document.getElementById("feedback").innerHTML+=`
+      <br><br><button class="btn primary" onclick="finishQuiz()">پایان آزمون</button>
+    `;
+  }
+}
+
+function finishQuiz(){
+  const c=chapters[currentChapter];
+  document.getElementById("lessonContent").innerHTML=`
+    <span class="tag">آزمون به پایان رسید</span>
+    <h2>🎉 آفرین!</h2>
+    <p>آزمون فصل ${currentChapter+1} را به پایان رساندی.</p>
+    <div class="formula">${correctAnswers} پاسخ درست</div>
+    <p>حالا می‌توانی به درسنامه برگردی یا فصل دیگری را انتخاب کنی.</p>
+    <button class="btn primary" onclick="showChapters()">انتخاب فصل دیگر</button>
+  `;
+}
+
+function updateStats(){
+  document.getElementById("completed").textContent=completed.size;
+  document.getElementById("accuracy").textContent=
+    totalQuestions?Math.round(correctAnswers/totalQuestions*100)+"%":"۰٪";
+}
+
+function renderChapters(){
+  document.getElementById("chapterGrid").innerHTML=chapters.map((c,i)=>`
+    <button class="chapter-card" onclick="openChapter(${i})">
+      <div class="chapter-number">CHAPTER ${String(i+1).padStart(2,"0")}</div>
+      <div class="chapter-icon">${c.icon}</div>
+      <h3>${c.title}</h3>
+      <p>${c.description}</p>
+      <span class="chapter-arrow">←</span>
+    </button>
+  `).join("");
+}
+
+function showTopButton(){
+  document.getElementById("topBtn").style.display=
+    window.scrollY>300?"block":"none";
+}
+
+window.addEventListener("scroll",showTopButton);
+
+const canvas=document.getElementById("stars");
+const ctx=canvas.getContext("2d");
+let stars=[];
+
+function resizeStars(){
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
+  stars=Array.from({length:100},()=>({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    r:Math.random()*1.5+.3,
+    s:Math.random()*.3+.05
+  }));
+}
+
+function drawStars(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  stars.forEach(s=>{
+    s.y+=s.s;
+    if(s.y>canvas.height)s.y=0;
+    ctx.beginPath();
+    ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fillStyle="rgba(150,205,255,.7)";
+    ctx.fill();
+  });
+  requestAnimationFrame(drawStars);
+}
+
+window.addEventListener("resize",resizeStars);
+
+renderChapters();
+updateStats();
+resizeStars();
+drawStars();
+</script>
+
+</body>
+</html>
 # Mathvers
